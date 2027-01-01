@@ -749,7 +749,7 @@ Argumentos obrigatorios:
   csv            Gera um CSV tratado por tabela em <pasta saida>.
   postgres       Grava no PostgreSQL. A conexao vem do .env (CNPJ_DB_HOST,
                  CNPJ_DB_PORTA, CNPJ_DB_NOME, CNPJ_DB_USUARIO, CNPJ_DB_SENHA,
-                 CNPJ_DB_SCHEMA). Veja o .env.example e docs/postgresql.md.
+                 CNPJ_DB_SCHEMA). Veja o .env.example e docs/04-carga.md.
   <pasta saida>  So para sqlite e csv: onde gravar (e criada se nao existir).
 
 Argumentos opcionais:
@@ -769,7 +769,7 @@ Exemplos:
   python cnpj_full/carga.py dados/2026-10 postgres --dir --continuar
   python cnpj_full/carga.py dados/2026-10/Empresas0.zip sqlite saida
 
-Documentacao: docs/carga.md e docs/postgresql.md
+Documentacao: docs/04-carga.md
     ''')
 
 

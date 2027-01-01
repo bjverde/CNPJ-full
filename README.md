@@ -12,37 +12,36 @@ Para isso o projeto também faz o trabalho pesado com os arquivos da RF: baixa a
 
 ## Experimente sem baixar nada
 
-O repositório já traz um [banco de teste](docs/ambientes.md#banco-de-teste) pequeno, com dados fictícios, que é o banco padrão das consultas. Dá para ver o grafo funcionando logo depois do clone, sem baixar nada da Receita:
+O repositório já traz um [banco de teste](docs/02-teste.md#banco-de-teste) pequeno, com dados fictícios, que é o banco padrão das consultas. Dá para ver o grafo funcionando logo depois do clone, sem baixar nada da Receita:
 
 ```bash
 python cnpj_full/consulta.py cnpj 10000001000190 resultado --viz   # depois abra resultado/grafo.html
 ```
 
-Antes é preciso instalar o Python 3.13 (ou usar Docker) e as bibliotecas: o [guia de uso](docs/ambientes.md) mostra como, no Windows, no Linux e no Docker.
+Antes é preciso instalar o Python 3.13 (ou usar Docker) e as bibliotecas: a [instalação](docs/01-instalacao.md) mostra como, no Windows, no Linux e no Docker.
 
 ## Documentação
 
-O [**guia de uso**](docs/ambientes.md) segue o caminho completo, da instalação à consulta na base real:
+O caminho completo, da instalação à atualização da base real, tem seis etapas. Siga na ordem; cada página termina com o link para a próxima.
 
-1. [Instalação](docs/ambientes.md#1-instalação): Windows, Linux, Docker no Windows e Docker no Linux
-2. [Teste do ambiente](docs/ambientes.md#2-teste-do-ambiente) com o [banco de teste](docs/ambientes.md#banco-de-teste): conteúdo, CNPJs de exemplo e como recriar
-3. [Download dos arquivos da RF](docs/ambientes.md#3-download-dos-arquivos-da-receita)
-4. [Carga no banco](docs/ambientes.md#4-carga-no-banco)
-5. [Consulta com os dados reais](docs/ambientes.md#5-consulta-com-os-dados-reais)
+1. [Instalação](docs/01-instalacao.md): Windows, Linux, Docker no Windows e Docker no Linux
+2. [Teste do ambiente](docs/02-teste.md): consulta e carga no banco de teste, sem internet
+3. [Download dos arquivos da Receita](docs/03-download.md)
+4. [Carga no banco](docs/04-carga.md): SQLite, CSV ou PostgreSQL
+5. [Consultas e grafo](docs/05-consultas.md) com os dados reais, inclusive o cache
+6. [Atualização](docs/06-atualizacao.md) quando sai uma competência nova
 
-Referência de cada parte:
+Consulta:
 
-* [Download](docs/download.md): argumentos do `download.py`, como a competência é escolhida, retomada e proxy
-* [Carga](docs/carga.md): arquivos da RF, saída SQLite/CSV, modos rápido e seguro, verificação da carga e separação por UF/município
-* [Carga no PostgreSQL](docs/postgresql.md): conexão no `.env`, modelo e como a carga funciona
-* [Consultas e grafo](docs/consultas.md): tipos de consulta, arquivos gerados, configuração, classe `RedeCNPJ` e CPF mascarado/LGPD
-* [Cache do grafo](docs/cache.md): exemplos do `--cache`
+* [Arquivo .env](docs/configuracao-env.md): todas as variáveis e qual banco a consulta usa
+* [Problemas comuns](docs/problemas-comuns.md)
+* [Uso dentro do cnpjrfb](docs/cnpjrfb.md)
 * [Desenvolvimento](docs/desenvolvimento.md): estrutura de pastas, testes e roteiro
 * [Dicionário de dados da Receita Federal](docs/cnpj-metadados.pdf)
 
 ## Sobre o CPF dos sócios e a LGPD
 
-A RF publica o CPF dos sócios mascarado (ex: `***123456**`), então a busca por CPF pode trazer pessoas diferentes. Os dados incluem dados pessoais: use-os de acordo com a LGPD (Lei 13.709/2018). Detalhes em [Consultas e grafo](docs/consultas.md#sobre-o-cpf-dos-sócios-e-a-lgpd).
+A RF publica o CPF dos sócios mascarado (ex: `***123456**`), então a busca por CPF pode trazer pessoas diferentes. Os dados incluem dados pessoais: use-os de acordo com a LGPD (Lei 13.709/2018). Detalhes em [Consultas e grafo](docs/05-consultas.md#sobre-o-cpf-dos-sócios-e-a-lgpd).
 
 ## Origem e projetos irmãos
 

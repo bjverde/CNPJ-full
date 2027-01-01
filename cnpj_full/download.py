@@ -468,7 +468,7 @@ continua downloads interrompidos.''',
   python cnpj_full/download.py --filtro "Cnaes|Paises"
 
 Depois: python cnpj_full/carga.py dados/AAAA-MM sqlite saida --dir
-Documentacao: docs/download.md''',
+Documentacao: docs/03-download.md''',
         add_help=False)
     parser.add_argument('-h', '--help', action='help', help='Mostra esta ajuda e sai')
     parser.add_argument('url', nargs='?', default=os.getenv('CNPJ_RF_URL') or URL_PADRAO,

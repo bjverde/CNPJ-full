@@ -460,7 +460,7 @@ def main():
         if not os.path.isfile(path_bd):
             print('ERRO: banco SQLite nao encontrado: {}'.format(os.path.abspath(path_bd)))
             print('Informe o arquivo com --base <arquivo> ou defina CNPJ_DB_ARQUIVO no .env '
-                  '({}). Veja docs/ambientes.md.'.format(config.ARQUIVO_ENV))
+                  '({}). Veja docs/configuracao-env.md.'.format(config.ARQUIVO_ENV))
             sys.exit(-1)
         print('Banco: {}'.format(os.path.abspath(path_bd)))
 

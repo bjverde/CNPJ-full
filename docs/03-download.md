@@ -1,6 +1,19 @@
-[← Voltar ao README](../README.md)
+[← Voltar ao README](../README.md) · [← 2. Teste](02-teste.md)
 
-# Download dos arquivos da Receita
+# Etapa 3: Download dos arquivos da Receita
+
+```bash
+python cnpj_full/download.py --listar    # mostra a competência mais recente e os arquivos, sem baixar
+python cnpj_full/download.py             # baixa tudo para dados/AAAA-MM/
+```
+
+São cerca de 7 GB de ZIPs por competência. Reserve espaço para os ZIPs e, pelo menos, o mesmo tanto para o banco que a [carga](04-carga.md) vai gerar. Pode rodar de novo à vontade: arquivos já baixados são pulados e um download interrompido continua de onde parou. No Docker, a pasta `dados/` fica dentro da pasta do projeto no seu computador.
+
+No fim, o script mostra o comando da carga para a competência baixada (ex.: `dados/2026-10`). Nas próximas páginas, troque `AAAA-MM` pela competência que você baixou.
+
+---
+
+## Opções do download.py
 
 O script `cnpj_full/download.py` baixa os dados abertos do CNPJ direto do servidor da Receita Federal (RF), sem precisar abrir o navegador.
 
@@ -44,12 +57,24 @@ Também aceita:
 * Falhas de rede são tentadas de novo até 5 vezes, esperando 2, 4, 8 e 16 segundos.
 * Cada ZIP é conferido ao final (o diretório interno do ZIP precisa ser legível). ZIP corrompido é apagado e o script avisa para rodar de novo.
 
-São cerca de 7 GB compactados por competência. Reserve espaço para os ZIPs e para o banco gerado.
-
-## Depois do download
-
-O script mostra no fim o comando de carga para a competência baixada. A carga está em [Carga](carga.md) (SQLite/CSV) e [Carga no PostgreSQL](postgresql.md).
-
 ## Proxy
 
 O script usa o proxy das variáveis `HTTPS_PROXY`/`HTTP_PROXY` (e `NO_PROXY`), se estiverem definidas, como qualquer programa Python.
+
+## Baixando à mão e o que vem em cada arquivo
+
+Se preferir não usar o script e baixar à mão (do compartilhamento da RF ou do [portal dados.gov.br](https://dados.gov.br/dados/conjuntos-dados/cadastro-nacional-da-pessoa-juridica---cnpj)), baixe **todos os ZIPs da mesma competência** para uma pasta dedicada, sem renomear e sem descompactar:
+
+Arquivos | Tabela gerada | Conteúdo
+-------- | ------------- | --------
+`Empresas0.zip` a `Empresas9.zip` | `empresa` | Dados da empresa (CNPJ básico, razão social, natureza jurídica, capital social, porte...)
+`Estabelecimentos0.zip` a `Estabelecimentos9.zip` | `estabelecimento` | Matriz e filiais (CNPJ completo = `cnpj_basico` + `cnpj_ordem` + `cnpj_dv`), endereço, situação, CNAEs
+`Socios0.zip` a `Socios9.zip` | `socios` | Quadro societário, vinculado ao CNPJ básico
+`Simples.zip` | `simples` | Opção pelo Simples e pelo MEI
+`Cnaes.zip`, `Motivos.zip`, `Municipios.zip`, `Naturezas.zip`, `Paises.zip`, `Qualificacoes.zip` | `cnae`, `moti`, `munic`, `natju`, `pais`, `quals` | Tabelas de domínio (`codigo`, `descricao`)
+
+Cada ZIP contém um CSV sem cabeçalho, separado por `;`, com campos entre aspas e encoding latin-1, conforme o [dicionário de dados da RF](cnpj-metadados.pdf). O tipo de cada arquivo é reconhecido pelo nome (ex: `...EMPRECSV`, `...ESTABELE`, `...SOCIOCSV` ou `Empresas0.zip`).
+
+---
+
+[← 2. Teste](02-teste.md) · [Próximo passo: 4. Carga →](04-carga.md)
