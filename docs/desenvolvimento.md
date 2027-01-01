@@ -40,7 +40,7 @@ dados/                  Entrada: arquivos da RF
 saida/                  Saída da carga: bancos e CSVs (ex.: saida/CNPJ_full.db)
   teste/                Carga, banco e consulta do roteiro de teste
 resultado/              Saída das consultas de exemplo (grafo.html, pessoas.csv, vinculos.csv)
-graficos/               Consultas com --cache, uma pasta por consulta (usada pelo cnpjrfb)
+graficos/               Consultas com --cache dos exemplos, uma pasta por consulta
 ```
 
 Os scripts podem ser rodados de qualquer pasta, como arquivo (`python cnpj_full/carga.py ...`) ou como módulo a partir da raiz do projeto (`python -m cnpj_full.carga ...`).

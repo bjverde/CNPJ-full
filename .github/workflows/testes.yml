@@ -34,7 +34,7 @@ jobs:
       - name: Roda os testes
         run: python -m pytest -v tests
 
-      # Mesmos comandos do roteiro de teste em docs/ambientes.md
+      # Mesmos comandos do roteiro de teste em docs/02-teste.md
       - name: Roteiro - consulta no banco de teste
         run: python cnpj_full/consulta.py cnpj 10000001000190 resultado --nivel 3 --viz --csv
 

@@ -1,7 +1,7 @@
 # Imagem para rodar o CNPJ-full (carga, consultas e grafo) em Docker.
 #
 # O codigo NAO e copiado para a imagem: ele entra pelo volume (bind mount) da
-# pasta do projeto em /app (veja docker-compose.yml e docs/ambientes.md).
+# pasta do projeto em /app (veja docker-compose.yml e docs/01-instalacao.md).
 # Assim a mesma imagem serve para Docker no Windows e no Linux, e alteracoes
 # no codigo valem sem rebuild. A imagem so tem o Python e as bibliotecas.
 #

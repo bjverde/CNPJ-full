@@ -1,7 +1,7 @@
 # Docker do CNPJ-full. Uso (na raiz do projeto):
 #   docker compose build
 #   docker compose run --rm cnpj-full python cnpj_full/consulta.py cnpj 10000001000190 resultado --viz
-# Detalhes, Windows e Linux: docs/ambientes.md
+# Detalhes, Windows e Linux: docs/01-instalacao.md
 services:
   cnpj-full:
     build: .
